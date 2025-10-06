@@ -1,0 +1,5 @@
+También puedes verificar las interfaces web de CouchDB:
+
+Sunwest: http://localhost:5984/_utils
+FCI: http://localhost:6984/_utils
+Goldman: http://localhost:7984/_utils

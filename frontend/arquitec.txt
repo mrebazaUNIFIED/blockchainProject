@@ -1,0 +1,42 @@
+frontend/
+├── public/
+│   ├── favicon.ico                # Ícono de la aplicación
+│   └── logo.png                   # Logo de USFCI (opcional)
+├── src/
+│   ├── assets/                    # Imágenes, iconos, etc.
+│   │   └── logo.svg
+│   ├── components/
+│   │   ├── common/                # Componentes reutilizables
+│   │   │   ├── Button.tsx         # Botón genérico
+│   │   │   ├── Input.tsx          # Input genérico
+│   │   │   └── Navbar.tsx         # Barra de navegación
+│   │   ├── auth/                  # Componentes de autenticación
+│   │   │   └── LoginForm.tsx      # Formulario de login
+│   │   └── dashboard/             # Componentes del dashboard
+│   │       ├── BalanceCard.tsx    # Tarjeta de balance
+│   │       ├── MintForm.tsx       # Formulario para acuñar tokens
+│   │       ├── TransferForm.tsx   # Formulario para transferencias
+│   │       ├── BurnForm.tsx       # Formulario para quemar tokens
+│   │       ├── ReportForm.tsx     # Formulario para reportes
+│   │       ├── HistoryTable.tsx   # Tabla de historial
+│   │       └── KycForm.tsx        # Formulario para KYC
+│   ├── hooks/
+│   │   ├── useAuth.ts            # Hook para manejar autenticación
+│   │   └── useApi.ts             # Hook para interactuar con el backend
+│   ├── pages/
+│   │   ├── LoginPage.tsx          # Página de login
+│   │   ├── DashboardPage.tsx      # Página principal (dashboard)
+│   │   └── NotFoundPage.tsx       # Página 404
+│   ├── services/
+│   │   └── api.ts                 # Funciones para llamar al backend
+│   ├── types/
+│   │   └── index.ts               # Definiciones de tipos (interfaces)
+│   ├── App.tsx                    # Componente principal con rutas
+│   ├── index.css                  # Estilos globales (Tailwind)
+│   └── main.tsx                   # Punto de entrada
+├── .env                           # Variables de entorno (API_URL)
+├── tailwind.config.js             # Configuración de Tailwind CSS
+├── tsconfig.json                  # Configuración de TypeScript
+├── vite.config.ts                 # Configuración de Vite
+├── package.json                   # Dependencias y scripts
+└── README.md                      # Documentación del frontend

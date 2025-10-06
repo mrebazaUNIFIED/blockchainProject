@@ -1,0 +1,94 @@
+{
+  "name": "usfci-network",
+  "version": "1.0.0",
+  "client": {
+    "organization": "Sunwest",
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "300"
+        },
+        "orderer": "300"
+      }
+    }
+  },
+  "organizations": {
+    "Sunwest": {
+      "mspid": "SunwestMSP",
+      "peers": ["peer0.sunwest.usfci.network"]
+    },
+    "FCI": {
+      "mspid": "FCIMSP",
+      "peers": ["peer0.fci.usfci.network"]
+    },
+    "Goldman": {
+      "mspid": "GoldmanMSP",
+      "peers": ["peer0.goldman.usfci.network"]
+    }
+  },
+  "peers": {
+    "peer0.sunwest.usfci.network": {
+      "url": "grpcs://localhost:7051",
+      "tlsCACerts": {
+        "path": "../fabric-network/organizations/peerOrganizations/sunwest.usfci.network/peers/peer0.sunwest.usfci.network/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.sunwest.usfci.network"
+      }
+    },
+    "peer0.fci.usfci.network": {
+      "url": "grpcs://localhost:8051",
+      "tlsCACerts": {
+        "path": "../fabric-network/organizations/peerOrganizations/fci.usfci.network/peers/peer0.fci.usfci.network/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.fci.usfci.network"
+      }
+    },
+    "peer0.goldman.usfci.network": {
+      "url": "grpcs://localhost:9051",
+      "tlsCACerts": {
+        "path": "../fabric-network/organizations/peerOrganizations/goldman.usfci.network/peers/peer0.goldman.usfci.network/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.goldman.usfci.network"
+      }
+    }
+  },
+  "orderers": {
+    "orderer.usfci.network": {
+      "url": "grpcs://localhost:7050",
+      "tlsCACerts": {
+        "path": "../fabric-network/organizations/ordererOrganizations/usfci.network/orderers/orderer.usfci.network/msp/tlscacerts/tlsca.usfci.network-cert.pem"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "orderer.usfci.network"
+      }
+    }
+  },
+  "channels": {
+    "usfcichannel": {
+      "orderers": ["orderer.usfci.network"],
+      "peers": {
+        "peer0.sunwest.usfci.network": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        },
+        "peer0.fci.usfci.network": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        },
+        "peer0.goldman.usfci.network": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        }
+      }
+    }
+  }
+}

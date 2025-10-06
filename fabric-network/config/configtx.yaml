@@ -1,0 +1,175 @@
+Organizations:
+  - &OrdererOrg
+    Name: OrdererOrg
+    ID: OrdererMSP
+    MSPDir: ../organizations/ordererOrganizations/usfci.network/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('OrdererMSP.member')"
+      Writers:
+        Type: Signature
+        Rule: "OR('OrdererMSP.member')"
+      Admins:
+        Type: Signature
+        Rule: "OR('OrdererMSP.admin')"
+    OrdererEndpoints:
+      - orderer.usfci.network:7050
+
+  - &Sunwest
+    Name: SunwestMSP
+    ID: SunwestMSP
+    MSPDir: ../organizations/peerOrganizations/sunwest.usfci.network/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('SunwestMSP.admin', 'SunwestMSP.peer', 'SunwestMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('SunwestMSP.admin', 'SunwestMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('SunwestMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('SunwestMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.sunwest.usfci.network
+        Port: 7051
+
+  - &FCI
+    Name: FCIMSP
+    ID: FCIMSP
+    MSPDir: ../organizations/peerOrganizations/fci.usfci.network/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('FCIMSP.admin', 'FCIMSP.peer', 'FCIMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('FCIMSP.admin', 'FCIMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('FCIMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('FCIMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.fci.usfci.network
+        Port: 8051
+
+  - &Goldman
+    Name: GoldmanMSP
+    ID: GoldmanMSP
+    MSPDir: ../organizations/peerOrganizations/goldman.usfci.network/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('GoldmanMSP.admin', 'GoldmanMSP.peer', 'GoldmanMSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('GoldmanMSP.admin', 'GoldmanMSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('GoldmanMSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('GoldmanMSP.peer')"
+    AnchorPeers:
+      - Host: peer0.goldman.usfci.network
+        Port: 9051
+
+Capabilities:
+  Channel: &ChannelCapabilities
+    V2_0: true
+  Orderer: &OrdererCapabilities
+    V2_0: true
+  Application: &ApplicationCapabilities
+    V2_0: true
+
+Application: &ApplicationDefaults
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    LifecycleEndorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+    Endorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+  Capabilities:
+    <<: *ApplicationCapabilities
+
+Orderer: &OrdererDefaults
+  OrdererType: solo
+  Addresses:
+    - orderer.usfci.network:7050
+  BatchTimeout: 2s
+  BatchSize:
+    MaxMessageCount: 10
+    AbsoluteMaxBytes: 99 MB
+    PreferredMaxBytes: 512 KB
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    BlockValidation:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+
+Channel: &ChannelDefaults
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+  Capabilities:
+    <<: *ChannelCapabilities
+
+Profiles:
+  USFCIGenesis:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      Organizations:
+        - *OrdererOrg
+      Capabilities:
+        <<: *OrdererCapabilities
+    Consortiums:
+      USFCIConsortium:
+        Organizations:
+          - *Sunwest
+          - *FCI
+          - *Goldman
+
+  USFCIChannel:
+    Consortium: USFCIConsortium
+    <<: *ChannelDefaults
+    Application:
+      <<: *ApplicationDefaults
+      Organizations:
+        - *Sunwest
+        - *FCI
+        - *Goldman
+      Capabilities:
+        <<: *ApplicationCapabilities

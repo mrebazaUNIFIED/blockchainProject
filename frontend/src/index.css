@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@plugin "flowbite-react/plugin/tailwindcss";
+@source "../.flowbite-react/class-list.json";
+
+
+:root {
+  --gris: #D3D3D3;
+  --negro: #161A1D;
+  --rojo: #ba181b;
+  --gris-oscuro: #B1A7A6;
+  --rojo-oscuro: #A4161A;
+  --gris-claro: #F5F3F4;
+  --negro-light: #0B090A;
+  --rojizo: #660708;
+  --rojo-claro: #E5383B;
+}

@@ -1,0 +1,31 @@
+OrdererOrgs:
+  - Name: Orderer
+    Domain: usfci.network
+    EnableNodeOUs: true
+    Specs:
+      - Hostname: orderer
+
+PeerOrgs:
+  - Name: Sunwest
+    Domain: sunwest.usfci.network
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+    Users:
+      Count: 1
+
+  - Name: FCI
+    Domain: fci.usfci.network
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+    Users:
+      Count: 1
+
+  - Name: Goldman
+    Domain: goldman.usfci.network
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+    Users:
+      Count: 1
